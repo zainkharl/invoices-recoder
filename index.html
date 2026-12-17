@@ -1457,85 +1457,94 @@
     <!-- ==================== FIREBASE SDK MODULE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { 
-            getAuth, 
-            signInWithEmailAndPassword, 
-            createUserWithEmailAndPassword, 
-            signInWithCustomToken, 
-            onAuthStateChanged, 
-            signOut 
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { 
-            getFirestore, 
-            doc, 
-            setDoc, 
-            onSnapshot 
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signInWithCustomToken,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+    getFirestore,
+    doc,
+    setDoc,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = "zuljalal-traders-erp-app";
-        const firebaseConfig = {
-            apiKey: "AIzaSyB7Je78BoNQdkXtggBPj_fL1NkFgtFSb0g",
-            authDomain: "zuljala-traders.firebaseapp.com",
-            projectId: "zuljala-traders",
-            storageBucket: "zuljala-traders.firebasestorage.app",
-            messagingSenderId: "1025802146419",
-            appId: "1:1025802146419:web:c3b5f30d80e4324075d006",
-            measurementId: "G-RWQCJDZ9XN"
-        };
+const appId = "zuljalal-traders-erp-app";
+const firebaseConfig = {
+    apiKey: "AIzaSyD38TIaVuZWdJJeNMV1aeE18avjMY2xEks",
+    authDomain: "zain-kharal.firebaseapp.com",
+    projectId: "zain-kharal",
+    storageBucket: "zain-kharal.firebasestorage.app",
+    messagingSenderId: "367940530745",
+    appId: "1:367940530745:web:9311e91802e71656ae13e8",
+    measurementId: "G-L54ECF7CDW"
+};
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const dbFirestore = getFirestore(app);
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const dbFirestore = getFirestore(app);
 
-        window.auth = auth;
-        window.dbFirestore = dbFirestore;
-        window.appId = appId;
-        window.signInWithEmailAndPassword = signInWithEmailAndPassword;
-        window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
-        window.signOut = signOut;
-        window.doc = doc;
-        window.setDoc = setDoc;
+// Safe Analytics initialization
+isSupported().then((supported) => {
+    if (supported) {
+        window.analytics = getAnalytics(app);
+    }
+}).catch(() => {});
 
-        let unbindFirestoreListener = null;
+window.auth = auth;
+window.dbFirestore = dbFirestore;
+window.appId = appId;
+window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+window.signOut = signOut;
+window.doc = doc;
+window.setDoc = setDoc;
 
-        onAuthStateChanged(auth, async (user) => {
-            const authOverlay = document.getElementById("authOverlay");
-            const userDisplayEmail = document.getElementById("userDisplayEmail");
+let unbindFirestoreListener = null;
 
-            if (user) {
-                authOverlay.classList.add("hidden");
-                userDisplayEmail.innerText = user.email || user.uid.substring(0, 8);
-                window.currentUser = user;
+onAuthStateChanged(auth, async (user) => {
+    const authOverlay = document.getElementById("authOverlay");
+    const userDisplayEmail = document.getElementById("userDisplayEmail");
 
-                const docRef = doc(dbFirestore, 'artifacts', appId, 'users', user.uid, 'data', 'erp_data');
+    if (user) {
+        authOverlay.classList.add("hidden");
+        userDisplayEmail.innerText = user.email || user.uid.substring(0, 8);
+        window.currentUser = user;
 
-                if (unbindFirestoreListener) unbindFirestoreListener();
+        const docRef = doc(dbFirestore, 'artifacts', appId, 'users', user.uid, 'data', 'erp_data');
 
-                unbindFirestoreListener = onSnapshot(docRef, (docSnap) => {
-                    if (docSnap.exists()) {
-                        window.db = ensureSchema(docSnap.data());
-                    } else {
-                        window.db = structuredClone(window.defaultData);
-                        window.syncToCloud();
-                    }
-                    window.applySavedAppearance();
-                    window.refreshAll();
-                }, (err) => {
-                    console.warn("Firestore sync fallback to local:", err);
-                    window.applySavedAppearance();
-                    window.refreshAll();
-                });
+        if (unbindFirestoreListener) unbindFirestoreListener();
 
+        unbindFirestoreListener = onSnapshot(docRef, (docSnap) => {
+            if (docSnap.exists()) {
+                window.db = ensureSchema(docSnap.data());
             } else {
-                authOverlay.classList.remove("hidden");
-                window.currentUser = null;
-                if (unbindFirestoreListener) unbindFirestoreListener();
+                window.db = structuredClone(window.defaultData);
+                window.syncToCloud();
             }
+            window.applySavedAppearance();
+            window.refreshAll();
+        }, (err) => {
+            console.warn("Firestore sync fallback to local:", err);
+            window.applySavedAppearance();
+            window.refreshAll();
         });
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
-        }
+    } else {
+        authOverlay.classList.remove("hidden");
+        window.currentUser = null;
+        if (unbindFirestoreListener) unbindFirestoreListener();
+    }
+});
+
+if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+    signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+}
     </script>
 
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
