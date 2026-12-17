@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zuljalal Traders — Pro Glassmorphism Cloud ERP v5.2</title>
+    <title>Zuljalal Traders — Pro Glassmorphism Cloud ERP v5.3</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -300,7 +300,7 @@
                     <i class="fa-solid fa-boxes-packing"></i>
                 </div>
                 <h2 class="text-2xl font-extrabold text-white tracking-tight">ZULJALAL TRADERS</h2>
-                <p class="text-xs text-indigo-300 font-semibold mt-1">Smart Cloud ERP v5.2 • Smart SKU Search & Themes</p>
+                <p class="text-xs text-indigo-300 font-semibold mt-1">Smart Cloud ERP v5.3 • Live Invoice Editing & Stock Sync</p>
             </div>
 
             <!-- Login / Signup Tabs -->
@@ -363,13 +363,13 @@
                             ZULJALAL TRADERS
                         </h1>
                         <span class="text-[10px] uppercase tracking-widest bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full font-bold shadow-sm">
-                            ERP v5.2
+                            ERP v5.3
                         </span>
                     </div>
                     <p class="text-xs text-slate-400 mt-0.5 flex items-center gap-2">
                         <span><i class="fa-solid fa-boxes-stacked text-purple-400 mr-1"></i> Inventory</span>
                         <span>•</span>
-                        <span><i class="fa-solid fa-barcode text-emerald-400 mr-1"></i> Smart SKU Billing</span>
+                        <span><i class="fa-solid fa-pen-to-square text-amber-400 mr-1"></i> Editable Invoices</span>
                         <span>•</span>
                         <span><i class="fa-solid fa-palette text-pink-400 mr-1"></i> Themes & Wallpapers</span>
                     </p>
@@ -618,7 +618,7 @@
                     <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
                         <i class="fa-solid fa-file-invoice-dollar text-emerald-400"></i> Sales Invoices (Customer & Area Wise)
                     </h2>
-                    <p class="text-xs text-slate-400 mt-1">Customer name aur area select karke SKU code ya name type karke instant invoice banayein</p>
+                    <p class="text-xs text-slate-400 mt-1">Save hone ke baad bhi kisi bhi invoice ko <b>Edit</b> karein — stock aur party ledger khud-ba-khud adjust ho jaye ga</p>
                 </div>
                 <button onclick="openInvoiceModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-950/50 transition flex items-center border border-emerald-400/30">
                     <i class="fa-solid fa-plus mr-2"></i> Create New Invoice
@@ -650,7 +650,7 @@
                                 <th class="py-3.5 px-5">Items Summary</th>
                                 <th class="py-3.5 px-5 text-center">Total Cartons</th>
                                 <th class="py-3.5 px-5 text-right">Net Invoice Total</th>
-                                <th class="py-3.5 px-5 text-center">Print</th>
+                                <th class="py-3.5 px-5 text-center">Edit / Print</th>
                             </tr>
                         </thead>
                         <tbody id="invoicesTableBody" class="divide-y divide-white/5 text-sm"></tbody>
@@ -846,7 +846,7 @@
     <!-- Footer -->
     <footer class="glass-header py-4 text-center text-xs text-slate-400 border-t border-white/10 mt-10 relative z-10 no-print">
         <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <span>Zuljalal Traders Cloud ERP v5.2 • Smart SKU Search, Themes & Wallpaper Suite</span>
+            <span>Zuljalal Traders Cloud ERP v5.3 • Editable Invoices, Smart SKU Search & Themes</span>
             <div class="flex items-center gap-4">
                 <button onclick="openAdminModal()" class="text-indigo-300 hover:text-white underline font-semibold transition">
                     <i class="fa-solid fa-shield-halved mr-1"></i> Admin Panel (Backup & Data Delete)
@@ -1002,7 +1002,7 @@
                 <!-- Section 3: Change Admin Password -->
                 <div class="bg-slate-900/75 p-4 rounded-2xl border border-white/10">
                     <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-2 flex items-center">
-                        <i class="fa-solid fa-key mr-2"></i> 3. Change Admin Password
+                        <i class="fa-solid fa-key mr-2"></i> 4. Change Admin Password
                     </h4>
                     <form onsubmit="changeAdminPassword(event)" class="flex flex-col sm:flex-row gap-2">
                         <input type="password" id="newAdminPinInput" required minlength="4" placeholder="New Admin Password (min 4 chars)" class="flex-grow p-2 rounded-xl text-xs font-bold">
@@ -1183,20 +1183,21 @@
         </div>
     </div>
 
-    <!-- MODAL C: CREATE CUSTOMER & AREA WISE INVOICE (SEARCH AREA ELEVATED & CLEAR) -->
+    <!-- MODAL C: CREATE / EDIT CUSTOMER & AREA WISE INVOICE -->
     <div id="invoiceModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center z-50 p-3 sm:p-4 overflow-y-auto no-print">
         <div class="glass-modal p-5 sm:p-6 rounded-3xl w-full max-w-4xl relative my-auto max-h-[94vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3.5 pb-3 border-b border-white/10">
                 <div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center">
+                    <h3 id="invoiceModalTitle" class="text-lg sm:text-xl font-extrabold text-white flex items-center">
                         <i class="fa-solid fa-file-invoice-dollar text-emerald-400 mr-2.5"></i> Create Sales Invoice (Customer & Area Wise)
                     </h3>
-                    <p class="text-[11px] text-slate-400">Product search box upar aur waziya rakha gaya hai — SKU code ya naam likhein aur products clear dekhein</p>
+                    <p id="invoiceModalSubtitle" class="text-[11px] text-slate-400">Product search box upar aur waziya rakha gaya hai — SKU code ya naam likhein aur products clear dekhein</p>
                 </div>
                 <button onclick="closeModal('invoiceModal')" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <form onsubmit="saveInvoice(event)" class="space-y-4">
+                <input type="hidden" id="invEditId" value="">
 
                 <!-- 1. ELEVATED PRODUCT SEARCH AREA (TOP OF BILLING SECTION) -->
                 <div class="bg-gradient-to-r from-indigo-950/75 via-slate-900/85 to-purple-950/65 p-4 rounded-2xl border border-indigo-400/35 space-y-2.5 relative z-20">
@@ -1265,7 +1266,7 @@
                             <input type="checkbox" id="invAutoCreateCustomer">
                         </div>
                         <p class="text-[11px] text-slate-400 pt-1">
-                            <i class="fa-solid fa-shield-halved text-indigo-400 mr-1"></i> Nayi Shop sirf Admin Panel se add ki ja sakti hai.
+                            <i class="fa-solid fa-rotate text-emerald-400 mr-1"></i> Invoice save ya update karne par stock aur ledger balance automatically sync hota hai.
                         </p>
                     </div>
 
@@ -1291,10 +1292,10 @@
 
                 <div class="flex flex-wrap justify-end gap-2 pt-2">
                     <button type="button" onclick="closeModal('invoiceModal')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-slate-300 rounded-xl text-xs font-semibold">Cancel</button>
-                    <button type="submit" onclick="window._printAfterInvoiceSave = false" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg">
+                    <button type="submit" id="invSaveBtnText" onclick="window._printAfterInvoiceSave = false" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg">
                         <i class="fa-solid fa-check mr-1.5"></i> Save Invoice
                     </button>
-                    <button type="submit" onclick="window._printAfterInvoiceSave = true" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold shadow-lg shadow-emerald-950/50">
+                    <button type="submit" id="invSavePrintBtnText" onclick="window._printAfterInvoiceSave = true" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-extrabold shadow-lg shadow-emerald-950/50">
                         <i class="fa-solid fa-print mr-1.5"></i> Save & Print Invoice
                     </button>
                 </div>
@@ -1374,7 +1375,7 @@
                     </div>
                 </div>
                 <div class="flex justify-between items-center pt-3">
-<span class="text-[11px] text-slate-500"><i class="fa-solid fa-lock mr-1"></i>Shop delete sirf Admin mein hai</span>
+                    <span class="text-[11px] text-slate-500"><i class="fa-solid fa-lock mr-1"></i>Shop delete sirf Admin mein hai</span>
                     <div class="flex gap-2">
                         <button type="button" onclick="closeModal('editShopModal')" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-slate-300 rounded-xl text-xs font-semibold">Cancel</button>
                         <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-900/50">Update Details</button>
@@ -1457,99 +1458,99 @@
     <!-- ==================== FIREBASE SDK MODULE ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
-import {
-    getAuth,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    signInWithCustomToken,
-    onAuthStateChanged,
-    signOut
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import {
-    getFirestore,
-    doc,
-    setDoc,
-    onSnapshot
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signInWithCustomToken,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-const appId = "zuljalal-traders-erp-app";
-const firebaseConfig = {
-    apiKey: "AIzaSyD38TIaVuZWdJJeNMV1aeE18avjMY2xEks",
-    authDomain: "zain-kharal.firebaseapp.com",
-    projectId: "zain-kharal",
-    storageBucket: "zain-kharal.firebasestorage.app",
-    messagingSenderId: "367940530745",
-    appId: "1:367940530745:web:9311e91802e71656ae13e8",
-    measurementId: "G-L54ECF7CDW"
-};
+        const appId = "zuljalal-traders-erp-app";
+        const firebaseConfig = {
+            apiKey: "AIzaSyD38TIaVuZWdJJeNMV1aeE18avjMY2xEks",
+            authDomain: "zain-kharal.firebaseapp.com",
+            projectId: "zain-kharal",
+            storageBucket: "zain-kharal.firebasestorage.app",
+            messagingSenderId: "367940530745",
+            appId: "1:367940530745:web:9311e91802e71656ae13e8",
+            measurementId: "G-L54ECF7CDW"
+        };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const dbFirestore = getFirestore(app);
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const dbFirestore = getFirestore(app);
 
-// Safe Analytics initialization
-isSupported().then((supported) => {
-    if (supported) {
-        window.analytics = getAnalytics(app);
-    }
-}).catch(() => {});
-
-window.auth = auth;
-window.dbFirestore = dbFirestore;
-window.appId = appId;
-window.signInWithEmailAndPassword = signInWithEmailAndPassword;
-window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
-window.signOut = signOut;
-window.doc = doc;
-window.setDoc = setDoc;
-
-let unbindFirestoreListener = null;
-
-onAuthStateChanged(auth, async (user) => {
-    const authOverlay = document.getElementById("authOverlay");
-    const userDisplayEmail = document.getElementById("userDisplayEmail");
-
-    if (user) {
-        authOverlay.classList.add("hidden");
-        userDisplayEmail.innerText = user.email || user.uid.substring(0, 8);
-        window.currentUser = user;
-
-        const docRef = doc(dbFirestore, 'artifacts', appId, 'users', user.uid, 'data', 'erp_data');
-
-        if (unbindFirestoreListener) unbindFirestoreListener();
-
-        unbindFirestoreListener = onSnapshot(docRef, (docSnap) => {
-            if (docSnap.exists()) {
-                window.db = ensureSchema(docSnap.data());
-            } else {
-                window.db = structuredClone(window.defaultData);
-                window.syncToCloud();
+        // Safe Analytics initialization
+        isSupported().then((supported) => {
+            if (supported) {
+                window.analytics = getAnalytics(app);
             }
-            window.applySavedAppearance();
-            window.refreshAll();
-        }, (err) => {
-            console.warn("Firestore sync fallback to local:", err);
-            window.applySavedAppearance();
-            window.refreshAll();
+        }).catch(() => {});
+
+        window.auth = auth;
+        window.dbFirestore = dbFirestore;
+        window.appId = appId;
+        window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+        window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+        window.signOut = signOut;
+        window.doc = doc;
+        window.setDoc = setDoc;
+
+        let unbindFirestoreListener = null;
+
+        onAuthStateChanged(auth, async (user) => {
+            const authOverlay = document.getElementById("authOverlay");
+            const userDisplayEmail = document.getElementById("userDisplayEmail");
+
+            if (user) {
+                authOverlay.classList.add("hidden");
+                userDisplayEmail.innerText = user.email || user.uid.substring(0, 8);
+                window.currentUser = user;
+
+                const docRef = doc(dbFirestore, 'artifacts', appId, 'users', user.uid, 'data', 'erp_data');
+
+                if (unbindFirestoreListener) unbindFirestoreListener();
+
+                unbindFirestoreListener = onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        window.db = ensureSchema(docSnap.data());
+                    } else {
+                        window.db = structuredClone(window.defaultData);
+                        window.syncToCloud();
+                    }
+                    window.applySavedAppearance();
+                    window.refreshAll();
+                }, (err) => {
+                    console.warn("Firestore sync fallback to local:", err);
+                    window.applySavedAppearance();
+                    window.refreshAll();
+                });
+
+            } else {
+                authOverlay.classList.remove("hidden");
+                window.currentUser = null;
+                if (unbindFirestoreListener) unbindFirestoreListener();
+            }
         });
 
-    } else {
-        authOverlay.classList.remove("hidden");
-        window.currentUser = null;
-        if (unbindFirestoreListener) unbindFirestoreListener();
-    }
-});
-
-if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-    signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
-}
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+        }
     </script>
 
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
     <script>
-        const STORAGE_KEY = "zuljalal_traders_erp_cloud_v5_3_clean";
+        const STORAGE_KEY = "zuljalal_traders_erp_cloud_v5_3_editable_inv";
 
         const THEME_PRESETS = {
             midnight: {
@@ -2133,19 +2134,6 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             }
         }
 
-        function resetToCleanDefaults() {
-            if (!requireAdminAccess()) return;
-            if (confirm("Kya aap tamam transactions, invoices aur balances ZERO (0) par reset karna chahte hain?")) {
-                const keepApp = structuredClone(window.db.appearance || defaultData.appearance);
-                window.db = structuredClone(defaultData);
-                window.db.appearance = keepApp;
-                saveDB();
-                applySavedAppearance();
-                refreshAll();
-                switchTab('main');
-            }
-        }
-
         function formatPKR(num) {
             return "Rs. " + Number(num || 0).toLocaleString('en-PK');
         }
@@ -2382,14 +2370,6 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             switchTab("products");
         }
 
-        function deleteProduct(prodId) {
-            if (!requireAdminAccess()) return;
-            if (!confirm("Delete this product from inventory?")) return;
-            window.db.products = window.db.products.filter(p => p.id !== prodId);
-            saveDB();
-            refreshAll();
-        }
-
         function openProductStockModal(preselectProdId = null) {
             const products = window.db.products || [];
             if (products.length === 0) {
@@ -2434,7 +2414,7 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             switchTab("products");
         }
 
-        /* ==================== SMART SKU SEARCH & INVOICING SYSTEM ==================== */
+        /* ==================== SMART SKU SEARCH & EDITABLE INVOICING SYSTEM ==================== */
 
         function renderLiveSkuCatalogBar(filterText = "") {
             const bar = document.getElementById("liveSkuCatalogBar");
@@ -2474,7 +2454,7 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             }
         }
 
-        function openInvoiceModal(preselectedShopId = null) {
+        function openInvoiceModal(preselectedShopId = null, editInvoiceId = null) {
             const products = window.db.products || [];
             if (products.length === 0) {
                 alert("Invoice banane se pehle Product Inventory mein products add karein!");
@@ -2482,41 +2462,111 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                 return;
             }
 
-            const nextNum = 1001 + (window.db.invoices?.length || 0);
-            document.getElementById("invNumber").value = "INV-" + nextNum;
-            document.getElementById("invDate").value = todayStr();
-            document.getElementById("invDiscountInput").value = 0;
-            document.getElementById("invRemarks").value = "";
+            const editInv = editInvoiceId ? (window.db.invoices || []).find(i => i.id === editInvoiceId) : null;
+            document.getElementById("invEditId").value = editInv ? editInv.id : "";
 
-            populateInvoiceCustomerDropdown();
+            const titleEl = document.getElementById("invoiceModalTitle");
+            const subEl = document.getElementById("invoiceModalSubtitle");
+            const saveBtnEl = document.getElementById("invSaveBtnText");
+            const savePrintBtnEl = document.getElementById("invSavePrintBtnText");
 
-            if (preselectedShopId) {
-                const shop = window.db.shops.find(s => s.id === preselectedShopId);
-                if (shop) {
-                    document.getElementById("invAreaInput").value = shop.town;
-                    populateInvoiceCustomerDropdown(shop.town);
-                    document.getElementById("invCustomerSelect").value = shop.id;
-                    onInvoiceCustomerSelect();
-                }
-            } else {
-                document.getElementById("invAreaInput").value = "";
-                document.getElementById("invCustomerSelect").value = "__CUSTOM__";
-                document.getElementById("invCustomerName").value = "";
-                document.getElementById("invBookerName").value = "";
-                document.getElementById("invCustomerCell").value = "";
-            }
-
-            renderLiveSkuCatalogBar("");
             const tbody = document.getElementById("invoiceItemsBody");
             tbody.innerHTML = "";
-            addInvoiceItemRow(true);
-            recalcInvoiceTotals();
+            renderLiveSkuCatalogBar("");
 
+            if (editInv) {
+                titleEl.innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-400 mr-2.5"></i> Edit Saved Invoice (${editInv.invNo})`;
+                subEl.innerHTML = `Saved invoice ko update karein — purane cartons stock mein wapas ja kar naye cartons deduct hon ge aur ledger balance update hoga`;
+                saveBtnEl.innerHTML = `<i class="fa-solid fa-floppy-disk mr-1.5"></i> Update Invoice`;
+                savePrintBtnEl.innerHTML = `<i class="fa-solid fa-print mr-1.5"></i> Update & Print`;
+
+                document.getElementById("invNumber").value = editInv.invNo;
+                document.getElementById("invDate").value = editInv.date;
+                document.getElementById("invAreaInput").value = editInv.area || "";
+                populateInvoiceCustomerDropdown(editInv.area || "");
+
+                const matchedById = editInv.shopId ? window.db.shops.find(s => s.id === editInv.shopId) : null;
+                document.getElementById("invCustomerSelect").value = matchedById ? matchedById.id : "__CUSTOM__";
+                document.getElementById("invCustomerName").value = editInv.customerName || "";
+                document.getElementById("invBookerName").value = editInv.booker || "";
+                document.getElementById("invCustomerCell").value = editInv.cell || "";
+                document.getElementById("invDiscountInput").value = Number(editInv.discount || 0);
+                document.getElementById("invRemarks").value = editInv.remarks || "";
+
+                const oldQtyMap = {};
+                (editInv.items || []).forEach(it => {
+                    oldQtyMap[it.productId] = (oldQtyMap[it.productId] || 0) + Number(it.cartons || 0);
+                });
+
+                (editInv.items || []).forEach((it, idx) => {
+                    addInvoiceItemRow(idx === 0);
+                    const rows = document.querySelectorAll(".invoice-item-row");
+                    const row = rows[rows.length - 1];
+                    const prod = window.db.products.find(p => p.id === it.productId);
+                    const effectiveAvailable = prod ? Number(prod.stock || 0) + Number(oldQtyMap[it.productId] || 0) : Number(it.cartons || 0);
+
+                    row.querySelector(".inv-prod-id").value = it.productId || "";
+                    row.querySelector(".inv-sku-search-input").value = `${it.productCode || 'SKU'} — ${it.productName}`;
+                    row.querySelector(".inv-clear-sku-btn").classList.remove("hidden");
+
+                    const badge = row.querySelector(".inv-sku-badge");
+                    badge.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> ${it.productCode || 'SKU'} | ${it.productName} (${it.packing || 12} Pcs/Ctn)`;
+                    badge.classList.remove("hidden");
+
+                    const stockSpan = row.querySelector(".inv-row-stock");
+                    stockSpan.innerText = `${effectiveAvailable} Ctn`;
+                    stockSpan.className = `inv-row-stock font-extrabold font-num ${effectiveAvailable > 0 ? 'text-purple-300' : 'text-rose-400'}`;
+
+                    row.querySelector(".inv-row-qty").value = Number(it.cartons || 1);
+                    row.querySelector(".inv-row-rate").value = Number(it.rate || 0);
+                });
+
+                if ((editInv.items || []).length === 0) {
+                    addInvoiceItemRow(true);
+                }
+            } else {
+                titleEl.innerHTML = `<i class="fa-solid fa-file-invoice-dollar text-emerald-400 mr-2.5"></i> Create Sales Invoice (Customer & Area Wise)`;
+                subEl.innerHTML = `Product search box upar aur waziya rakha gaya hai — SKU code ya naam likhein aur products clear dekhein`;
+                saveBtnEl.innerHTML = `<i class="fa-solid fa-check mr-1.5"></i> Save Invoice`;
+                savePrintBtnEl.innerHTML = `<i class="fa-solid fa-print mr-1.5"></i> Save & Print Invoice`;
+
+                const nextNum = 1001 + (window.db.invoices?.length || 0);
+                document.getElementById("invNumber").value = "INV-" + nextNum;
+                document.getElementById("invDate").value = todayStr();
+                document.getElementById("invDiscountInput").value = 0;
+                document.getElementById("invRemarks").value = "";
+
+                populateInvoiceCustomerDropdown();
+
+                if (preselectedShopId) {
+                    const shop = window.db.shops.find(s => s.id === preselectedShopId);
+                    if (shop) {
+                        document.getElementById("invAreaInput").value = shop.town;
+                        populateInvoiceCustomerDropdown(shop.town);
+                        document.getElementById("invCustomerSelect").value = shop.id;
+                        onInvoiceCustomerSelect();
+                    }
+                } else {
+                    document.getElementById("invAreaInput").value = "";
+                    document.getElementById("invCustomerSelect").value = "__CUSTOM__";
+                    document.getElementById("invCustomerName").value = "";
+                    document.getElementById("invBookerName").value = "";
+                    document.getElementById("invCustomerCell").value = "";
+                }
+
+                addInvoiceItemRow(true);
+            }
+
+            recalcInvoiceTotals();
             openModal("invoiceModal");
         }
 
+        function editInvoice(invoiceId) {
+            openInvoiceModal(null, invoiceId);
+        }
+
         function openInvoiceModalForActiveShop() {
-            openInvoiceModal(activeShopId);
+            openInvoiceModal(activeShopId, null);
         }
 
         function populateInvoiceCustomerDropdown(filterArea = "") {
@@ -2703,6 +2753,16 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             const prod = window.db.products.find(p => p.id === prodId);
             if (!prod) return;
 
+            const editInvId = document.getElementById("invEditId")?.value || "";
+            const existingInv = editInvId ? (window.db.invoices || []).find(i => i.id === editInvId) : null;
+            let priorFromThisInv = 0;
+            if (existingInv) {
+                (existingInv.items || []).forEach(it => {
+                    if (it.productId === prod.id) priorFromThisInv += Number(it.cartons || 0);
+                });
+            }
+            const availableForInv = Number(prod.stock || 0) + priorFromThisInv;
+
             row.querySelector(".inv-prod-id").value = prod.id;
             const searchInput = row.querySelector(".inv-sku-search-input");
             searchInput.value = `${prod.code} — ${prod.name}`;
@@ -2715,8 +2775,8 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             row.querySelector(".sku-suggestions-box").classList.add("hidden");
 
             const stockSpan = row.querySelector(".inv-row-stock");
-            stockSpan.innerText = `${prod.stock} Ctn`;
-            stockSpan.className = `inv-row-stock font-extrabold font-num ${Number(prod.stock) > 0 ? 'text-purple-300' : 'text-rose-400'}`;
+            stockSpan.innerText = `${availableForInv} Ctn`;
+            stockSpan.className = `inv-row-stock font-extrabold font-num ${availableForInv > 0 ? 'text-purple-300' : 'text-rose-400'}`;
 
             row.querySelector(".inv-row-rate").value = prod.saleRate;
             recalcInvoiceTotals();
@@ -2787,6 +2847,9 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
 
         function saveInvoice(e) {
             e.preventDefault();
+            const editInvId = document.getElementById("invEditId").value.trim();
+            const existingInv = editInvId ? window.db.invoices.find(i => i.id === editInvId) : null;
+
             const area = document.getElementById("invAreaInput").value.trim();
             const customerName = document.getElementById("invCustomerName").value.trim();
             const selectedShopVal = document.getElementById("invCustomerSelect").value;
@@ -2796,7 +2859,6 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             const cell = document.getElementById("invCustomerCell").value.trim() || "0300-0000000";
             const discount = Number(document.getElementById("invDiscountInput").value || 0);
             const remarks = document.getElementById("invRemarks").value.trim();
-            const autoCreateCustomer = document.getElementById("invAutoCreateCustomer").checked;
 
             const items = [];
             const requestedByProduct = {};
@@ -2836,14 +2898,33 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                 return;
             }
 
+            const priorCartonsByProd = {};
+            if (existingInv) {
+                (existingInv.items || []).forEach(it => {
+                    priorCartonsByProd[it.productId] = (priorCartonsByProd[it.productId] || 0) + Number(it.cartons || 0);
+                });
+            }
+
             for (const [prodId, reqQty] of Object.entries(requestedByProduct)) {
                 const prod = window.db.products.find(p => p.id === prodId);
-                if (prod && Number(prod.stock || 0) < reqQty) {
-                    alert(`Insufficient Stock for "${prod.code} — ${prod.name}"!\nGodown mein sirf ${prod.stock} Cartons available hain. Pehle Add Stock (+) karein.`);
+                const availableWithPrior = Number(prod?.stock || 0) + Number(priorCartonsByProd[prodId] || 0);
+                if (prod && availableWithPrior < reqQty) {
+                    alert(`Insufficient Stock for "${prod.code} — ${prod.name}"!\nAvailable stock ${availableWithPrior} Cartons hai. Pehle Add Stock (+) karein.`);
                     return;
                 }
             }
 
+            // First restore old invoice cartons if editing an existing invoice
+            if (existingInv) {
+                (existingInv.items || []).forEach(it => {
+                    const prod = window.db.products.find(p => p.id === it.productId);
+                    if (prod) {
+                        prod.stock = Number(prod.stock || 0) + Number(it.cartons || 0);
+                    }
+                });
+            }
+
+            // Deduct newly requested cartons
             for (const [prodId, reqQty] of Object.entries(requestedByProduct)) {
                 const prod = window.db.products.find(p => p.id === prodId);
                 if (prod) {
@@ -2855,68 +2936,106 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             const grossAmount = items.reduce((s, i) => s + i.total, 0);
             const netAmount = Math.max(0, grossAmount - discount);
 
-            let matchedShop = selectedShopVal !== "__CUSTOM__"
+            const matchedShop = selectedShopVal !== "__CUSTOM__"
                 ? window.db.shops.find(s => s.id === selectedShopVal)
                 : window.db.shops.find(s => s.shopName.toLowerCase() === customerName.toLowerCase() && s.town.toLowerCase() === area.toLowerCase());
 
-            if (!matchedShop && autoCreateCustomer) {
-                matchedShop = {
-                    id: "s_" + Date.now(),
-                    town: area,
-                    shopName: customerName,
+            const itemSummaryStr = items.map(i => `[${i.productCode}] ${i.productName} (${i.cartons} Ctn)`).join(", ");
+
+            if (existingInv) {
+                existingInv.shopId = matchedShop ? matchedShop.id : null;
+                existingInv.invNo = invNo;
+                existingInv.date = date;
+                existingInv.customerName = customerName;
+                existingInv.area = area;
+                existingInv.booker = booker;
+                existingInv.cell = cell;
+                existingInv.items = items;
+                existingInv.totalCartons = totalCartons;
+                existingInv.grossAmount = grossAmount;
+                existingInv.discount = discount;
+                existingInv.netAmount = netAmount;
+                existingInv.remarks = remarks;
+
+                // Remove old linked ledger transactions (even if shop changed)
+                window.db.transactions = window.db.transactions.filter(
+                    t => t.invoiceId !== existingInv.id && (existingInv.txId ? t.id !== existingInv.txId : true)
+                );
+
+                if (matchedShop) {
+                    const newTxId = existingInv.txId || ("t_" + Date.now());
+                    existingInv.txId = newTxId;
+                    window.db.transactions.push({
+                        id: newTxId,
+                        invoiceId: existingInv.id,
+                        shopId: matchedShop.id,
+                        date,
+                        type: "SALE",
+                        ref: invNo,
+                        cartons: totalCartons,
+                        amount: netAmount,
+                        desc: itemSummaryStr
+                    });
+                } else {
+                    existingInv.txId = null;
+                }
+
+                saveDB();
+                closeModal("invoiceModal");
+                refreshAll();
+
+                if (window._printAfterInvoiceSave) {
+                    printSingleInvoice(existingInv.id);
+                } else {
+                    switchTab("invoices");
+                }
+            } else {
+                const invoiceId = "inv_" + Date.now();
+                const txId = "t_" + Date.now();
+
+                const invoiceObj = {
+                    id: invoiceId,
+                    txId: matchedShop ? txId : null,
+                    shopId: matchedShop ? matchedShop.id : null,
+                    invNo,
+                    date,
+                    customerName,
+                    area,
                     booker,
                     cell,
-                    openingBalance: 0
+                    items,
+                    totalCartons,
+                    grossAmount,
+                    discount,
+                    netAmount,
+                    remarks
                 };
-                window.db.shops.push(matchedShop);
-            }
 
-            const invoiceId = "inv_" + Date.now();
-            const txId = "t_" + Date.now();
+                window.db.invoices.push(invoiceObj);
 
-            const invoiceObj = {
-                id: invoiceId,
-                txId: matchedShop ? txId : null,
-                shopId: matchedShop ? matchedShop.id : null,
-                invNo,
-                date,
-                customerName,
-                area,
-                booker,
-                cell,
-                items,
-                totalCartons,
-                grossAmount,
-                discount,
-                netAmount,
-                remarks
-            };
+                if (matchedShop) {
+                    window.db.transactions.push({
+                        id: txId,
+                        invoiceId,
+                        shopId: matchedShop.id,
+                        date,
+                        type: "SALE",
+                        ref: invNo,
+                        cartons: totalCartons,
+                        amount: netAmount,
+                        desc: itemSummaryStr
+                    });
+                }
 
-            window.db.invoices.push(invoiceObj);
+                saveDB();
+                closeModal("invoiceModal");
+                refreshAll();
 
-            if (matchedShop) {
-                const itemSummaryStr = items.map(i => `[${i.productCode}] ${i.productName} (${i.cartons} Ctn)`).join(", ");
-                window.db.transactions.push({
-                    id: txId,
-                    invoiceId,
-                    shopId: matchedShop.id,
-                    date,
-                    type: "SALE",
-                    ref: invNo,
-                    cartons: totalCartons,
-                    amount: netAmount,
-                    desc: itemSummaryStr
-                });
-            }
-
-            saveDB();
-            closeModal("invoiceModal");
-            refreshAll();
-
-            if (window._printAfterInvoiceSave) {
-                printSingleInvoice(invoiceId);
-            } else {
-                switchTab("invoices");
+                if (window._printAfterInvoiceSave) {
+                    printSingleInvoice(invoiceId);
+                } else {
+                    switchTab("invoices");
+                }
             }
         }
 
@@ -2957,8 +3076,11 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     <td class="py-3.5 px-5 text-xs text-slate-300 max-w-xs truncate" title="${itemsText}">${itemsText}</td>
                     <td class="py-3.5 px-5 text-center font-bold text-purple-300 font-num">${inv.totalCartons} Ctn</td>
                     <td class="py-3.5 px-5 text-right font-extrabold text-white font-num">${formatPKR(inv.netAmount)}</td>
-                    <td class="py-3.5 px-5 text-center space-x-1.5">
-                        <button onclick="printSingleInvoice('${inv.id}')" title="Print Invoice" class="bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 px-2.5 py-1 rounded-lg text-xs font-bold">
+                    <td class="py-3.5 px-5 text-center whitespace-nowrap space-x-1.5">
+                        <button onclick="editInvoice('${inv.id}')" title="Edit Invoice" class="bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-lg text-xs font-bold transition">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i>Edit
+                        </button>
+                        <button onclick="printSingleInvoice('${inv.id}')" title="Print Invoice" class="bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 px-2.5 py-1 rounded-lg text-xs font-bold transition">
                             <i class="fa-solid fa-print"></i> Print
                         </button>
                     </td>
@@ -3035,7 +3157,7 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         </span>
                         <div class="flex items-center gap-1 shrink-0">
                             <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded-full font-bold text-slate-300">${info.shops} Shops</span>
-                            <button onclick="event.stopPropagation(); printBdzReport('${bdzName.replace(/'/g, "\'")}')" title="Print ${bdzName} Sheet" class="p-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 transition">
+                            <button onclick="event.stopPropagation(); printBdzReport('${bdzName.replace(/'/g, "\\'")}')" title="Print ${bdzName} Sheet" class="p-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 transition">
                                 <i class="fa-solid fa-print text-[10px]"></i>
                             </button>
                         </div>
@@ -3162,7 +3284,7 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                         <span class="font-extrabold text-white text-sm truncate">${bdz}</span>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[10px] font-bold bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-full border border-indigo-400/30">${bdzShops.length} Shops</span>
-                            <button onclick="printBdzReport('${bdz.replace(/'/g, "\'")}')" title="Print ${bdz} Sheet" class="p-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 transition">
+                            <button onclick="printBdzReport('${bdz.replace(/'/g, "\\'")}')" title="Print ${bdz} Sheet" class="p-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 text-sky-300 border border-sky-400/30 transition">
                                 <i class="fa-solid fa-print text-xs"></i>
                             </button>
                         </div>
@@ -3384,9 +3506,10 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     <td class="py-3 px-5 text-right font-bold text-emerald-400 font-num">${tx.type === 'RECOVERY' ? formatPKR(tx.amount) : '—'}</td>
                     <td class="py-3 px-5 text-right font-bold text-sky-300 font-num">${tx.type === 'SALE' ? formatPKR(tx.amount) : '—'}</td>
                     <td class="py-3 px-5 text-right font-extrabold text-white font-num">${formatPKR(runningBal)}</td>
-                    <td class="py-3 px-5 text-center space-x-1.5">
+                    <td class="py-3 px-5 text-center whitespace-nowrap space-x-1.5">
                         ${tx.invoiceId
-                            ? `<button onclick="printSingleInvoice('${tx.invoiceId}')" title="Print Invoice" class="text-sky-300 hover:text-white bg-sky-500/20 p-1.5 rounded-lg border border-sky-500/30"><i class="fa-solid fa-print text-xs"></i></button>`
+                            ? `<button onclick="editInvoice('${tx.invoiceId}')" title="Edit Invoice" class="text-amber-300 hover:text-white bg-amber-500/20 p-1.5 rounded-lg border border-amber-500/30"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                               <button onclick="printSingleInvoice('${tx.invoiceId}')" title="Print Invoice" class="text-sky-300 hover:text-white bg-sky-500/20 p-1.5 rounded-lg border border-sky-500/30"><i class="fa-solid fa-print text-xs"></i></button>`
                             : `<button onclick="editTransaction('${tx.id}')" title="Edit Entry" class="text-indigo-300 hover:text-white bg-indigo-500/20 p-1.5 rounded-lg border border-indigo-500/30"><i class="fa-solid fa-pen text-xs"></i></button>`
                         }
                     </td>
@@ -3953,11 +4076,6 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
             openModal('shopModal');
         }
 
-        function openShopModalForCurrentTown() {
-            openShopModal();
-            document.getElementById("formTownName").value = activeTown || "";
-        }
-
         function saveNewShop(e) {
             e.preventDefault();
             if (!requireAdminAccess()) return;
@@ -4014,22 +4132,6 @@ if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
 
             if (activeTown === oldTown || activeTown === newTown) {
                 openTownSheet(newTown, shop.id);
-            }
-        }
-
-        function deleteDistributorShop() {
-            if (!requireAdminAccess()) return;
-            const shopId = document.getElementById("editShopTargetId").value;
-            const shop = window.db.shops.find(s => s.id === shopId);
-            if (!shop) return;
-
-            if (confirm(`Delete "${shop.shopName} (${shop.town})"? All ledger entries will be removed.`)) {
-                window.db.shops = window.db.shops.filter(s => s.id !== shopId);
-                window.db.transactions = window.db.transactions.filter(t => t.shopId !== shopId);
-                saveDB();
-                closeModal('editShopModal');
-                refreshAll();
-                switchTab('main');
             }
         }
 
